@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaScript — A Tiny Programming Language</title>
+  <meta name="description" content="NovaScript: a small interpreted programming language with an in-browser IDE, built in vanilla JavaScript." />
+
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <a class="sr-only" href="#editor-textarea">Skip to code editor</a>
+
+  <div class="app">
+    <!-- ============================== NAVBAR ============================== -->
+    <header class="navbar">
+      <div class="navbar__section navbar__section--brand">
+        <div class="logo">
+          <span class="logo__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="novaMarkGradient" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#7c5cff" />
+                  <stop offset="1" stop-color="#3fd7ff" />
+                </linearGradient>
+              </defs>
+              <path d="M12 1.5L14.4 9.6L22.5 12L14.4 14.4L12 22.5L9.6 14.4L1.5 12L9.6 9.6L12 1.5Z" fill="url(#novaMarkGradient)" />
+            </svg>
+          </span>
+          <h1 class="logo__wordmark">Nova<span>Script</span></h1>
+          <span class="logo__tag">Phase 1</span>
+        </div>
+      </div>
+
+      <div class="navbar__section navbar__section--actions" role="toolbar" aria-label="Program controls">
+        <button id="clear-btn" class="btn btn--ghost" type="button" aria-label="Clear console output">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 4.5h9M6.5 4.5V3a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v1.5M4.5 4.5l.6 8a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9l.6-8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Clear</span>
+        </button>
+        <button id="run-btn" class="btn btn--primary" type="button" aria-label="Run program (Ctrl or Cmd + Enter)">
+          <span class="btn__burst" aria-hidden="true"></span>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 3.2v9.6a.6.6 0 0 0 .92.5l7.6-4.8a.6.6 0 0 0 0-1L5.42 2.7a.6.6 0 0 0-.92.5z" fill="currentColor" />
+          </svg>
+          <span>Run</span>
+          <span class="btn__kbd">⌘⏎</span>
+        </button>
+      </div>
+
+      <div class="navbar__section navbar__section--status">
+        <div id="status-indicator" class="status" data-state="idle" role="status" aria-live="polite">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span data-status-text>Idle</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================== WORKSPACE ============================== -->
+    <main class="workspace">
+      <!-- ---- Editor panel ---- -->
+      <section class="panel" aria-labelledby="editor-heading">
+        <div class="panel__header">
+          <div class="panel__header-title">
+            <span class="panel__header-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M5 4.5L2 8l3 3.5M11 4.5L14 8l-3 3.5M9.5 3l-3 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2 id="editor-heading">Editor</h2>
+          </div>
+          <span class="panel__badge">main.nova</span>
+        </div>
+
+        <div class="panel__body">
+          <div class="editor">
+            <div id="editor-gutter" class="editor__gutter" aria-hidden="true"></div>
+            <div id="editor-surface" class="editor__surface">
+              <label class="sr-only" for="editor-textarea">NovaScript source code</label>
+              <textarea
+                id="editor-textarea"
+                class="editor__textarea"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                autocorrect="off"
+                placeholder="// Write NovaScript here..."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- Console panel ---- -->
+      <section class="panel" aria-labelledby="console-heading">
+        <div class="panel__header">
+          <div class="panel__header-title">
+            <span class="panel__header-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.3" />
+                <path d="M4 6l2 2-2 2M7.5 10h4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2 id="console-heading">Console</h2>
+          </div>
+          <span id="console-count" class="console__count">0 lines</span>
+        </div>
+
+        <div class="panel__body">
+          <div id="console-log" class="console console__log" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

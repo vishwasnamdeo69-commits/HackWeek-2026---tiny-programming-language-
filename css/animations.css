@@ -1,0 +1,79 @@
+/* ==========================================================================
+   NovaScript — Animations
+   Subtle only. Every animation here respects prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.console-line {
+  animation: fade-in-up var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(63, 215, 255, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(63, 215, 255, 0.06);
+  }
+}
+
+@keyframes nova-burst {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes logo-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.75; }
+}
+
+.app.is-loading .logo__mark {
+  animation: logo-flicker 1.4s var(--ease-in-out) infinite;
+}
+
+/* Panels: quiet entrance on first paint */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  animation: panel-in var(--dur-slow) var(--ease-out) both;
+}
+
+.panel:nth-of-type(2) {
+  animation-delay: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
